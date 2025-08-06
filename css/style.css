@@ -23,8 +23,9 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0; /* supaya teks bisa mengecil */
+  gap: 8px;
+  flex: 1; /* Supaya menyesuaikan ruang */
+  min-width: 0;
 }
 
 .logo img {
@@ -32,41 +33,42 @@
 }
 
 .logo h1 {
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   white-space: nowrap;
   overflow: hidden;
-  text-overflow: ellipsis;
-  margin-top: 9px 
+  text-overflow: ellipsis; /* Jika terlalu panjang, kasih ... */
 }
 
-/* Hamburger Button */
+/* Tombol hamburger */
 .hamburger {
-  display: none; /* default desktop */
-  flex-shrink: 0; /* jangan sampai mengecil */
-  margin-left: auto; /* selalu di ujung kanan */
+  display: none;
+  font-size: 28px;
   cursor: pointer;
+  flex-shrink: 0; /* Jangan mengecil */
+  margin-left: auto; /* Pastikan tetap di kanan */
 }
 
 /* Mobile view */
 @media (max-width: 768px) {
   .logo h1 {
-    font-size: 1.5rem; /* lebih besar dari sebelumnya */
+    font-size: 1.1rem; /* Kecilkan di HP */
   }
-}
-
-/* Tombol Hamburger */
-.hamburger {
-  display: none;
-  font-size: 26px;
-  cursor: pointer;
-}
-
-@media (max-width: 768px) {
+  .hamburger {
+    display: block; /* Tampilkan di HP */
+  }
   nav ul {
-    display: none; /* menu utama disembunyikan */
+    display: none;
+    flex-direction: column;
+    background: var(--primary);
+    position: absolute;
+    top: 60px;
+    right: 15px;
+    width: 200px;
+    padding: 10px;
+    border-radius: 5px;
   }
-  header .hamburger {
-    display: block; /* tampilkan hamburger */
+  nav ul.show {
+    display: flex;
   }
 }
 
@@ -137,6 +139,14 @@ body {
 }
 
 /* --------- Header --------- */
+.header-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* Logo kiri, hamburger/menu kanan */
+}
 header {
   background: var(--primary);
   color: white;
