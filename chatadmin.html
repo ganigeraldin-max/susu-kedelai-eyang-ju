@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <div class="hamburger" onclick="toggleMenu()">&#9776;</div>
+    <!-- Tombol Hamburger -->
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="index.html">Beranda</a></li>
+        <li><a href="profil.html">Profil</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="checkout.html" class="active">Checkout</a></li>
+        <li><a href="chatadmin.html">Chat Admin</a></li>
+      </ul>
+    </nav>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chat Admin - Susu Kedelai Eyang Ju</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Halaman Chat Admin */
+      .chat-container {
+        max-width: 500px;
+        margin: 30px auto;
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid var(--secondary);
+      }
+
+      .chat-container h2 {
+        text-align: center;
+        color: var(--primary);
+        margin-bottom: 10px;
+      }
+
+      .chat-container p {
+        text-align: center;
+        font-size: 14px;
+        color: #555;
+        margin-bottom: 20px;
+      }
+
+      .chat-container label {
+        font-weight: bold;
+        font-size: 14px;
+        color: var(--primary);
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .chat-container input,
+      .chat-container textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid var(--secondary);
+        margin-bottom: 15px;
+        font-size: 14px;
+        transition: border 0.3s;
+      }
+
+      .chat-container input:focus,
+      .chat-container textarea:focus {
+        border-color: var(--primary);
+        outline: none;
+      }
+
+      .chat-container button {
+        width: 100%;
+        background: var(--primary);
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .chat-container button:hover {
+        background: #a0522d;
+      }
+    </style>
+  </head>
+  <script src="script.js"></script>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img src="images/logo.png" alt="Logo Susu Kedelai Eyang Ju" />
+        <h1>Susu Kedelai Eyang Ju</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="profil.html">Profil</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+          <li><a href="chatadmin.html" class="active">Chat Admin</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section>
+      <div class="chat-container">
+        <h2>💬 Chat Admin</h2>
+        <p>Isi data berikut untuk menghubungi admin via WhatsApp.</p>
+
+        <form onsubmit="sendChatToWA(); return false;">
+          <label>Nama:</label>
+          <input
+            type="text"
+            id="chatName"
+            placeholder="Nama lengkap Anda"
+            required
+          />
+
+          <label>Nomor HP:</label>
+          <input
+            type="text"
+            id="chatPhone"
+            placeholder="08xxxxxxxxxx"
+            required
+          />
+
+          <label>Pesan:</label>
+          <textarea id="chatMessage" rows="4" required>
+Halo Admin, saya mau pesan Susu Kedelai Eyang Ju.</textarea
+          >
+
+          <button type="submit">Kirim ke WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Susu Kedelai Eyang Ju | Sehat & Lezat dari Alam</p>
+    </footer>
+
+    <script>
+      function sendChatToWA() {
+        const name = document.getElementById("chatName").value.trim();
+        const phone = document.getElementById("chatPhone").value.trim();
+        const message = document.getElementById("chatMessage").value.trim();
+
+        if (!name || !phone || !message) {
+          alert("Harap isi semua data chat!");
+          return;
+        }
+
+        const adminPhone = "6285760281861"; // nomor admin
+        const finalMessage = `Halo Admin, saya ${name} (${phone})%0A${message}`;
+
+        // Arahkan ke WhatsApp
+        window.open(
+          `https://wa.me/${adminPhone}?text=${finalMessage}`,
+          "_blank"
+        );
+      }
+    </script>
+  </body>
+</html>

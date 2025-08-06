@@ -1,0 +1,912 @@
+/* ============================= */
+/*  SUSU KEDELAI EYANG JU CSS    */
+/* ============================= */
+
+/* --------- Reset --------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Header Utama */
+.header-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo + Judul */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0; /* supaya teks bisa mengecil */
+}
+
+.logo img {
+  height: 45px;
+}
+
+.logo h1 {
+  font-size: 1.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 9px 
+}
+
+/* Hamburger Button */
+.hamburger {
+  display: none; /* default desktop */
+  flex-shrink: 0; /* jangan sampai mengecil */
+  margin-left: auto; /* selalu di ujung kanan */
+  cursor: pointer;
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .logo h1 {
+    font-size: 1.5rem; /* lebih besar dari sebelumnya */
+  }
+}
+
+/* Tombol Hamburger */
+.hamburger {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    display: none; /* menu utama disembunyikan */
+  }
+  header .hamburger {
+    display: block; /* tampilkan hamburger */
+  }
+}
+
+
+/* Tombol Hamburger */
+.hamburger {
+  display: none; /* default tidak tampil di desktop */
+  font-size: 26px;
+  cursor: pointer;
+  color: white;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 999; /* agar selalu di atas */
+}
+
+/* Saat layar HP */
+@media (max-width: 768px) {
+  nav ul {
+    display: none !important; /* sembunyikan menu default */
+    flex-direction: column;
+    background: var(--primary);
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 200px;
+    border-radius: 0 0 8px 8px;
+    padding: 10px 0;
+    z-index: 998;
+  }
+
+  /* Saat menu dibuka */
+  nav ul.show {
+    display: flex !important;
+  }
+
+  nav ul li {
+    margin: 10px 0;
+    text-align: center;
+  }
+
+  /* Tampilkan tombol hamburger di HP */
+  .hamburger {
+    display: block;
+  }
+}
+
+
+/* --------- Variabel Warna --------- */
+:root {
+  --primary: #8b4513; /* Coklat susu */
+  --secondary: #f5deb3; /* Krem */
+  --accent: #ffd700; /* Emas muda */
+  --bg: #fff8f0; /* Latar belakang */
+  --text: #333; /* Warna teks */
+}
+a.btn {
+  margin-top: 5px; /* jarak tiap tombol dari elemen sebelumnya */
+  display: inline-block;
+}
+
+/* --------- Body --------- */
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* --------- Header --------- */
+header {
+  background: var(--primary);
+  color: white;
+  padding: 15px 0;
+  text-align: center;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+header .logo img {
+  height: 50px; /* Tetap 50px agar header tidak membesar */
+  margin-right: 10px;
+  transform: scale(1.8); /* Membesarkan logo */
+  transform-origin: center;
+}
+
+nav ul {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  margin-top: 10px;
+}
+
+nav ul li {
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  text-decoration: underline;
+}
+
+/* --------- Section --------- */
+section {
+  padding: 50px;
+}
+
+h1,
+h2,
+h3 {
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+/* --------- Tombol Umum --------- */
+button,
+.btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+button:hover,
+.btn:hover {
+  background: #a0522d;
+}
+
+/* ====== Banner Modern ====== */
+.banner {
+  position: relative;
+  background: url('banner.jpg') center/cover no-repeat;
+  height: 450px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.banner-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.banner-text {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.banner-text h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.banner-text p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+/* Tombol CTA */
+.btn-cta {
+  background: #8B4513; /* Coklat tua */
+  color: white;
+  font-weight: bold;
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+  background: #A0522D; /* Coklat sedikit lebih muda saat hover */
+  color: white;
+}
+
+
+/* ====== Kartu Mengapa Memilih ====== */
+.about-cards {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 280px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card img {
+  height: 60px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #555;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .banner {
+    height: 350px;
+    padding: 20px;
+  }
+
+  .banner-text h2 {
+    font-size: 1.8rem;
+  }
+
+  .card-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+
+/* Profil Layout */
+.profile-section {
+  padding: 50px 20px;
+}
+
+.profile-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap; /* agar fleksibel di layar kecil */
+}
+
+.profile-text {
+  flex: 1;
+  min-width: 280px;
+}
+
+.profile-text h2 {
+  margin-bottom: 15px;
+}
+
+.profile-image {
+  flex: 1;
+  min-width: 280px;
+}
+
+.profile-image img {
+  width: 80%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Mobile Mode */
+@media (max-width: 768px) {
+  .profile-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-text {
+    order: 1;
+  }
+
+  .profile-image {
+    width: 90%;
+    order: 2;
+    margin-top: 15px;
+  }
+}
+  
+
+/* ===== Judul Bagian ===== */
+.about-section,
+.process-section,
+.benefits-section {
+  padding: 35px 20px;
+  margin-bottom: 15px; /* jarak antar bagian */
+}
+.section-title {
+  margin-bottom: 15px; 
+}
+
+.section-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  height: 3px;
+  width: 80px;
+  background: var(--primary);
+  margin: 8px auto 0 auto;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.5s ease-in-out;
+}
+
+.section-title:hover::after {
+  transform: scaleX(1);
+}
+
+/* ===== Tentang ===== */
+.about-container {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.about-text {
+  flex: 1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+@media (min-width: 769px) {
+  .profile-image img {
+    position: relative;
+    left: 20px; /* geser ke kiri */
+  }
+}
+
+.about-image img {
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s ease;
+  width: 120%; /* lebih kecil */
+  max-width: 300px; /* batasi ukuran */
+}
+
+.about-image img:hover {
+  transform: scale(1.03);
+}
+
+/* ===== Proses Pembuatan ===== */
+.process-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.process-card {
+  background: white;
+  border: 1px solid var(--secondary);
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 500;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+}
+
+.process-card:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== Manfaat ===== */
+.benefit-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.benefit-card {
+  background: var(--primary);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: 500;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.benefit-card:hover {
+  background: #a0522d;
+  transform: translateY(-5px);
+}
+
+
+/* --------- Tombol di Beranda --------- */
+.hero-buttons {
+  margin-top: 20px; /* Menurunkan tombol di beranda */
+}
+
+/* Tombol tambah/kurang di keranjang */
+.qty-btn,
+.minus,
+.plus {
+  font-size: 14px; /* Ukuran simbol */
+  font-weight: bold; /* Tebal */
+  width: 18px; /* Lebar tombol */
+  height: 18px; /* Tinggi tombol */
+  padding: 0; /* Hilangkan padding default */
+  line-height: 1; /* Posisikan simbol di tengah */
+  border: 1px solid #0c0c0c; /* Garis tepi */
+  border-radius: 4px; /* Sudut membulat */
+  background: #a0522d; /* Warna latar */
+  cursor: pointer; /* Pointer saat hover */
+}
+
+.qty-btn:hover,
+.minus:hover,
+.plus:hover {
+  background: #e0e0e0; /* Warna saat hover */
+}
+
+.qty-btn:hover,
+.minus:hover,
+.plus:hover {
+  background: #e0e0e0;
+}
+
+/* --------- Tabel Keranjang --------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+table th,
+table td {
+  border: 1px solid var(--secondary);
+  padding: 8px;
+  text-align: center;
+}
+
+table th {
+  background: var(--secondary);
+  font-weight: bold;
+}
+
+/* --------- Form --------- */
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--secondary);
+  border-radius: 5px;
+  margin-bottom: 10px;
+  font-family: inherit;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ===== Menu Produk ===== */
+.menu-item {
+  background: white;
+  border: 1px solid var(--secondary);
+  border-radius: 10px;
+  text-align: center;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 5px; /* jarak antar produk */
+
+  /* Perubahan penting */
+  padding: auto; /* bawah dibuat lebih besar */
+  gap: 3px;
+}
+
+.menu-item .btn {
+  margin-top: 5px; /* jarak dari harga */
+}
+
+/* Tombol pesan dalam menu */
+.menu-item .btn {
+  margin-top: 1px; /* Jarak dari harga ke tombol */
+  margin-bottom: 5px !important; /* Jarak tombol ke bawah */
+}
+
+/* --------- Info Pembayaran --------- */
+#payment-info {
+  background: #fff4d1;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  font-size: 14px;
+}
+
+/* --------- Footer --------- */
+footer {
+  background: var(--primary);
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 31px;
+}
+
+/* --------- Responsif HP --------- */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    text-align: center;
+  }
+  nav ul li {
+    margin: 5px 0;
+  }
+}
+/* ===== Menu Modern Style ===== */
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 0 20px;
+}
+
+.menu-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.menu-img {
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-img img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.menu-card:hover .menu-img img {
+  transform: scale(1.05);
+}
+
+.price-tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--primary);
+  color: white;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.menu-info {
+  padding: 15px;
+  text-align: center;
+}
+
+.menu-info h3 {
+  margin-bottom: 8px;
+  color: var(--primary);
+}
+
+.menu-info p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.menu-info button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.menu-info button:hover {
+  background: #a0522d;
+  transform: scale(1.05);
+}
+/* ===== Checkout & Cart Modern ===== */
+.cart-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.cart-item-info {
+  flex: 1;
+}
+
+.cart-item h4 {
+  margin-bottom: 5px;
+  color: var(--primary);
+}
+
+.cart-item-price {
+  font-weight: bold;
+  color: #555;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.qty-btn:hover {
+  background: #a0522d;
+}
+
+.remove-btn {
+  background: transparent;
+  border: none;
+  color: #d9534f;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.total-box {
+  background: linear-gradient(90deg, #8b4513, #f5deb3);
+  color: white;
+  padding: 12px 10px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: bold;
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  display: inline-block;
+}
+
+/* Form Checkout Modern */
+form {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+form label {
+  font-weight: 500;
+  margin-top: 10px;
+  display: block;
+}
+
+form input,
+form textarea,
+form select {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  margin-top: 5px;
+}
+
+form button {
+  margin-top: 10px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+form button:hover {
+  background: #a0522d;
+}
+.total-box {
+  background: var(--primary);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  display: inline-block;
+  margin: 15px auto;
+}
+/* Judul Keranjang Belanja Modern */
+.cart-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary); /* warna solid cokelat susu */
+  position: relative;
+  display: inline-block;
+  margin: 0 auto 20px auto;
+  padding-bottom: 5px;
+}
+.cart-title:hover::after {
+  transform: scaleX(1);
+}
+
+.total-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.total-box {
+  background: var(--primary); /* pakai warna utama cokelat susu */
+  color: white;
+  padding: 12px 28px;
+  border-radius: 30px; /* bentuk oval */
+  font-size: 18px;
+  font-weight: 600;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease-in-out;
+}
+
+.total-box:hover {
+  background: #a0522d; /* warna sedikit lebih gelap saat hover */
+  transform: scale(1.05);
+  cursor: pointer;
+}
+/* ===== Data Pengiriman Modern ===== */
+.shipping-section {
+  max-width: 700px; /* sebelumnya 500px → sekarang lebih lebar */
+  margin: 30px auto;
+  background: white;
+  padding: 25px 35px; /* tambah padding kiri-kanan */
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+
+.shipping-title {
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.shipping-section label {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.shipping-section input,
+.shipping-section textarea,
+.shipping-section select {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-family: inherit;
+  margin-bottom: 15px;
+  transition: border 0.2s ease;
+}
+
+.shipping-section input:focus,
+.shipping-section textarea:focus,
+.shipping-section select:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+.checkout-btn {
+  background: var(--primary);
+  color: white;
+  padding: 12px;
+  border: none;
+  width: 100%;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.checkout-btn:hover {
+  background: #a0522d;
+}
